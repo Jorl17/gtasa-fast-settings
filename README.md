@@ -26,7 +26,7 @@ I normally install my whole game with [App Recipes](https://github.com/Jorl17/ap
 
 **The problem.** [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html) uses the Windows functions `GetPrivateProfileStringA` and `GetPrivateProfileIntA` for its settings. Windows reads the whole file again for every single key, so the time grows with the square of the number of places.
 
-**The fix.** We put our own two functions into the import table of `OSAScripts.asi` in memory, before any of its code runs. We read each file once, keep it in memory and return the same texts and numbers as Windows. No file of [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html) is changed.
+**The fix.** We put two other functions into the import table of `OSAScripts.asi` in memory, before any code of that file runs. We read each file once, keep it in memory and return the same texts and numbers as Windows. No file of [Open San Andreas](https://libertycity.net/files/gta-san-andreas/97979-open-san-andreas-interiors-in-the-style.html) is changed.
 
 We answer only for `OSAScripts.ini`, `scripts.osaini`, `OSAScripts.Burglary.ini`, `burglary.osaini` and `OSAAddon.ini`. For all other files, and for unusual values such as text in quotes, we call Windows as before. When a file changes while the game runs, we read it again.
 
